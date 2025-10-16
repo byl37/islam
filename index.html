@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Islamic Education App - Learn about Islam, Prayer Times, Quran, and more">
+    <title>Islamic Education App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>☪️ Islamic Education App</h1>
+            <p class="tagline">Learn, Pray, and Grow in Faith</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Prayer Times Section -->
+        <section class="card" id="prayer-times">
+            <h2>🕌 Prayer Times</h2>
+            <div class="location-input">
+                <label for="city">Enter your city:</label>
+                <input type="text" id="city" placeholder="e.g., Mecca, London, New York">
+                <button onclick="getPrayerTimes()">Get Prayer Times</button>
+            </div>
+            <div id="prayer-times-display" class="prayer-display"></div>
+        </section>
+
+        <!-- Quran Verses Section -->
+        <section class="card" id="quran-section">
+            <h2>📖 Quran Verses</h2>
+            <div class="quran-controls">
+                <button onclick="getRandomVerse()">Get Random Verse</button>
+                <button onclick="getDailyVerse()">Verse of the Day</button>
+            </div>
+            <div id="quran-display" class="quran-verse">
+                <p class="verse-arabic" id="verse-arabic"></p>
+                <p class="verse-translation" id="verse-translation"></p>
+                <p class="verse-reference" id="verse-reference"></p>
+            </div>
+        </section>
+
+        <!-- Islamic Calendar Section -->
+        <section class="card" id="islamic-calendar">
+            <h2>📅 Islamic Calendar</h2>
+            <div id="islamic-date-display">
+                <div class="date-info">
+                    <p><strong>Gregorian Date:</strong> <span id="gregorian-date"></span></p>
+                    <p><strong>Islamic Date:</strong> <span id="hijri-date"></span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dhikr Counter Section -->
+        <section class="card" id="dhikr-counter">
+            <h2>📿 Dhikr Counter</h2>
+            <div class="dhikr-display">
+                <div class="counter-value" id="counter-display">0</div>
+                <div class="dhikr-buttons">
+                    <button class="dhikr-btn" onclick="incrementCounter()">Count +1</button>
+                    <button class="dhikr-btn secondary" onclick="resetCounter()">Reset</button>
+                </div>
+                <div class="dhikr-presets">
+                    <p><strong>Common Dhikr:</strong></p>
+                    <button class="preset-btn" onclick="setCounterGoal(33)">SubhanAllah (33)</button>
+                    <button class="preset-btn" onclick="setCounterGoal(33)">Alhamdulillah (33)</button>
+                    <button class="preset-btn" onclick="setCounterGoal(34)">Allahu Akbar (34)</button>
+                    <button class="preset-btn" onclick="setCounterGoal(100)">100 times</button>
+                </div>
+                <div id="goal-display"></div>
+            </div>
+        </section>
+
+        <!-- Learning Resources Section -->
+        <section class="card" id="learning-resources">
+            <h2>📚 Learning Resources</h2>
+            <div class="resources-grid">
+                <div class="resource-item">
+                    <h3>Five Pillars of Islam</h3>
+                    <ol>
+                        <li><strong>Shahada</strong> - Declaration of Faith</li>
+                        <li><strong>Salah</strong> - Five Daily Prayers</li>
+                        <li><strong>Zakat</strong> - Charitable Giving</li>
+                        <li><strong>Sawm</strong> - Fasting during Ramadan</li>
+                        <li><strong>Hajj</strong> - Pilgrimage to Mecca</li>
+                    </ol>
+                </div>
+                <div class="resource-item">
+                    <h3>Six Articles of Faith</h3>
+                    <ol>
+                        <li>Belief in Allah (God)</li>
+                        <li>Belief in the Angels</li>
+                        <li>Belief in the Holy Books</li>
+                        <li>Belief in the Prophets</li>
+                        <li>Belief in the Day of Judgment</li>
+                        <li>Belief in Divine Decree (Qadar)</li>
+                    </ol>
+                </div>
+                <div class="resource-item">
+                    <h3>Important Duas</h3>
+                    <ul>
+                        <li><strong>Before eating:</strong> Bismillah (In the name of Allah)</li>
+                        <li><strong>After eating:</strong> Alhamdulillah (Praise be to Allah)</li>
+                        <li><strong>When leaving home:</strong> Bismillahi, tawakkaltu 'ala Allah</li>
+                        <li><strong>When entering home:</strong> Bismillahi walajnaa wa Bismillahi kharajnaa</li>
+                    </ul>
+                </div>
+                <div class="resource-item">
+                    <h3>99 Names of Allah</h3>
+                    <p>Learn and reflect upon the beautiful names of Allah (Asma ul Husna):</p>
+                    <button onclick="showNamesOfAllah()">View Names</button>
+                    <div id="names-display" class="names-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section class="card" id="quiz-section">
+            <h2>🎯 Islamic Knowledge Quiz</h2>
+            <div id="quiz-container">
+                <p>Test your Islamic knowledge!</p>
+                <button onclick="startQuiz()">Start Quiz</button>
+                <div id="quiz-display"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2024 Islamic Education App | May Allah guide us all</p>
+            <p class="footer-note">This app is for educational purposes. Please consult qualified scholars for religious guidance.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
